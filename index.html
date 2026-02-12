@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Gestión de Lugares</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <h1>Gestión de Lugares</h1>
+            <h2>Iniciar Sesión</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+                <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+            </form>
+            <div class="login-hint">
+                <p>Usuario predeterminado: AdminEva2026@gmail.com</p>
+                <p>Contraseña: Admin2026Eva</p>
+            </div>
+    <script>
+        // Configurar URL del backend
+        window.API_BASE_URL = 'https://agencia-eva-backend.onrender.com';
+    </script>
+        </div>
+    </div>
+    <script type="module" src="dist/login.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar Lugar</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="form-container">
+        <header class="form-header">
+            <h1>Agregar Nuevo Lugar</h1>
+            <a href="admin.html" class="btn btn-secondary">← Volver</a>
+        </header>
+
+        <form id="addForm" class="lugar-form">
+            <div class="form-group">
+                <label for="ciudad">Ciudad *</label>
+                <input type="text" id="ciudad" name="ciudad" required>
+            </div>
+
+            <div class="form-group">
+                <label for="categoria">Categoría *</label>
+                <select id="categoria" name="categoria" required>
+                    <option value="">Seleccione una categoría</option>
+                    <option value="restaurantes">Restaurantes</option>
+                    <option value="comercios">Comercios</option>
+                    <option value="compras">Compras</option>
+                    <option value="cultural">Cultural</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="nombre">Nombre *</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+
+            <div class="form-group">
+                <label for="descripcion">Descripción *</label>
+                <textarea id="descripcion" name="descripcion" rows="5" required></textarea>
+                <small>Mínimo 10 caracteres</small>
+            </div>
+
+            <div class="form-group">
+                <label for="ubicacion">Ubicación (URL de Google Maps)</label>
+                <input type="url" id="ubicacion" name="ubicacion" placeholder="https://www.google.com/maps/search/...">
+            </div>
+
+            <div class="form-group">
+                <label for="tags">Tags *</label>
+                <input type="text" id="tags" name="tags" placeholder="mañana, tarde, noche, premium" required>
+                <small>Separados por comas</small>
+            </div>
+
+            <div class="form-group">
+                <label for="imagenes">URLs de Imágenes *</label>
+                <textarea id="imagenes" name="imagenes" rows="4" required placeholder="https://ejemplo.com/imagen1.jpg&#10;https://ejemplo.com/imagen2.jpg"></textarea>
+                <small>Una URL por línea</small>
+            </div>
+
+            <div class="form-group">
+                <label for="paginaWeb">Página Web</label>
+                <input type="text" id="paginaWeb" name="paginaWeb" placeholder="URL o 'no cuenta con sitio web actualmente'">
+                <small>Opcional</small>
+            </div>
+
+            <div id="formErrors" class="error-message" style="display: none;"></div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='admin.html'">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar Lugar</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Configurar URL del backend
+        window.API_BASE_URL = 'https://agencia-eva-backend.onrender.com';
+    </script>
+    <script type="module" src="dist/agregar-lugar.js"></script>
+</body>
+</html>
+
